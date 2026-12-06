@@ -69,7 +69,7 @@ def main():
         last_send = 0.0
         failures = 0
         print("Show palm to camera. C = calibrate fist, O = calibrate open hand, Q = quit.")
-        model = Path(__file__).resolve().parent / "hand_landmarker.task"
+        model = Path(__file__).resolve().parent.parent / "hand_landmarker.task"
         options = mp_vision.HandLandmarkerOptions(
             base_options=mp_python.BaseOptions(model_asset_path=str(model), delegate=mp_python.BaseOptions.Delegate.CPU),
             running_mode=mp_vision.RunningMode.VIDEO, num_hands=1,
