@@ -33,6 +33,21 @@ Use the module's own documented 5 V regulator arrangement. On common modules, a 
 
 ### Motor coils
 
+The following picture is the supplied six-pin LDO connector diagram. Orient the connector to match the picture before using its numbering:
+
+![Six-pin stepper connector: 1 A+, 2 NC, 3 B+, 4 A−, 5 NC, 6 B−](images/ldo-stepper-pinout.png)
+
+| Motor connector pin in picture | Signal | L298N connection |
+| --- | --- | --- |
+| 1 | A+ | OUT1 |
+| 2 | NC | Leave unconnected |
+| 3 | B+ | OUT3 |
+| 4 | A− | OUT2 |
+| 5 | NC | Leave unconnected |
+| 6 | B− | OUT4 |
+
+This assigns the two coils to the outputs used by the Arduino sequence. The picture's viewing direction and the exact connector numbering have not been independently verified against the motor or cable: with power disconnected, confirm that pins 1–4 and 3–6 are the two low-resistance pairs before wiring. Reversing the connector view can reverse the apparent pin order.
+
 | L298N output | Connect to |
 | --- | --- |
 | OUT1, OUT2 | Opposite ends of one motor winding (coil A) |
