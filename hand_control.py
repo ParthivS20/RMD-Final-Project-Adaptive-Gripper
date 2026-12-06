@@ -25,12 +25,14 @@ def openness(points, width, height):
 def open_camera(index):
     # Match the earlier tracker: never probe other indexes (Continuity Camera).
     print(f"Requested camera index: {index}", flush=True)
-    backend = cv2.CAP_AVFOUNDATION if sys.platform == "darwin" else cv2.CAP_ANY
+    backend = (cv2.CAP_AVFOUNDATION if sys.platform == "darwin"
+               else cv2.CAP_DSHOW if sys.platform == "win32" else cv2.CAP_ANY)
     cap = cv2.VideoCapture(index, backend)
     print(f"isOpened(): {cap.isOpened()}", flush=True)
-    hint = ("Check camera permission for this terminal, close other camera apps, "
-            "and on iPhone consider disabling Continuity Camera under "
-            "Settings > General > AirPlay & Continuity.")
+    hint = ("Check camera permission for this terminal and close other camera apps. "
+            + ("On iPhone, consider disabling Continuity Camera under Settings > General > AirPlay & Continuity."
+               if sys.platform == "darwin" else "On Windows, enable desktop app camera access in Settings > Privacy & security > Camera."
+               if sys.platform == "win32" else ""))
     if not cap.isOpened():
         cap.release()
         raise RuntimeError(f"Camera index {index} failed to open. " + hint)

@@ -21,7 +21,7 @@ Control a stepper-driven gripper with a webcam and an Arduino Uno or classic Nan
 
    ```sh
    python3 -m venv .venv
-   source .venv/bin/activate
+   source .venv/bin/activate  # macOS/Linux; Windows PowerShell: .venv\Scripts\Activate.ps1
    python -m pip install -r requirements.txt
    python hand_control.py
    ```
@@ -29,7 +29,7 @@ Control a stepper-driven gripper with a webcam and an Arduino Uno or classic Nan
    Or use an existing compatible Python environment. The program was developed with Python 3.13, MediaPipe 0.10.35, and OpenCV 4.11 on macOS. Grant camera access to the terminal/editor when asked.
 5. Face your palm toward the camera. Make a fist and press **C**, then open your hand fully and press **O**. Calibration resets each run. **Q** or Escape quits. The motor may move during calibration; keep the mechanism clear. When the hand is lost, the last target remains; the motor continues holding after the program exits until power is removed.
 
-If automatic detection fails, use `python hand_control.py --port /dev/cu.usbmodemXXXX --camera 0`. Only the chosen camera is opened. On macOS, the program uses AVFoundation, waits for three consecutive frames, and reopens the camera after repeated failures. Close other camera apps and, if needed, disable Continuity Camera on the iPhone.
+If automatic detection fails, use `python hand_control.py --port /dev/cu.usbmodemXXXX --camera 0`. Only the chosen camera is opened. The program uses AVFoundation on macOS and DirectShow on Windows, waits for three consecutive frames, and reopens the camera after repeated failures. On Windows, enable desktop app access under Settings → Privacy & security → Camera. Close other camera apps and, if needed, disable Continuity Camera on the iPhone.
 
 ## Testing
 
