@@ -20,3 +20,7 @@ Uses the same hand-openness camera tracking as the stepper version, adapted for 
 The camera and Arduino are detected automatically; use `--camera 1` or `--port COM3` (Windows example) if needed. Close Arduino Serial Monitor before starting. Make a fist and press **C**, then open your hand and press **O**. Press **Q** or Escape to quit. The servo remains at its last commanded position when the hand is lost or the program exits; disconnect servo power when finished.
 
 For a camera-free manual test, run `python servo_mapping.py` and enter a percentage, or `q` to quit. The program uses a handshake distinct from the stepper firmware. Python sends `RANGE` then `P` percentage commands at 115200 baud; no movement occurs until a valid range and percentage are received, except the 90° startup command.
+
+## Standalone Arduino test
+
+Upload `servo_test/servo_test.ino` to sweep the servo back and forth without Python or a camera. The servo moves to `MIN_ANGLE` as soon as it is powered and the sketch starts, then sweeps to `MAX_ANGLE` and back. Disconnect the linkage and keep clear during the first test. Edit `MIN_ANGLE`, `MAX_ANGLE`, `STEP_DELAY_MS`, and `PAUSE_MS` at the top of the sketch to suit your servo and mechanism. Remove servo power to stop; re-upload `servo_controller/servo_controller.ino` to use hand tracking again. Install the Arduino **Servo** library through Library Manager if needed.
